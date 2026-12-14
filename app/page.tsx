@@ -1,128 +1,117 @@
+import {
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  NAME,
+  VITALITY_URL,
+} from "./site";
+
+const RESPONSIBILITIES = [
+  {
+    title: "The whole platform",
+    text: "The mobile app, the company dashboard, the back office and the API behind them.",
+  },
+  {
+    title: "Health metrics",
+    text: "The platform reads data from the Vitality+ ring, band and scale, and from the wearables people already own. I trained as a mathematician, and this is the part of the work I stay closest to.",
+  },
+  {
+    title: "Privacy",
+    text: "The platform is designed with the requirements of the EU GDPR and the Swiss nFADP in mind. Data is hosted in the EU. Employers only see aggregated, anonymised results.",
+  },
+  {
+    title: "AI in production",
+    text: "It answers wellbeing questions from each person's own data. It does not diagnose.",
+  },
+];
+
+// The "Writing" section is added as one more row once the article exists.
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950">
-      {/* Hero Section */}
-      <section className="flex min-h-screen flex-col items-center justify-center px-6 py-20">
-        <div className="max-w-4xl text-center">
-          <h1 className="mb-6 text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-7xl">
-            Hi, I'm <span className="text-blue-600 dark:text-blue-500">Sergio</span>
-          </h1>
-          <p className="mb-8 text-2xl text-zinc-600 dark:text-zinc-400 sm:text-3xl">
-            Full Stack Developer
-          </p>
-          <p className="mx-auto mb-12 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
-            I build modern web applications with React, Node.js, and other cutting-edge technologies.
-            Passionate about creating clean, efficient, and user-friendly solutions.
-          </p>
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
-              href="#contact"
-              className="rounded-lg bg-blue-600 px-8 py-3 font-medium text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
-            >
-              Get in Touch
-            </a>
-            <a
-              href="#about"
-              className="rounded-lg border border-zinc-300 px-8 py-3 font-medium text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-900"
-            >
-              Learn More
-            </a>
-          </div>
-        </div>
-      </section>
+    <div className="frame">
+      <nav>
+        <span>{NAME}</span>
+        <span className="links">
+          <a href={LINKEDIN_URL}>LinkedIn</a>
+          <a href={GITHUB_URL}>GitHub</a>
+          <a href={`mailto:${EMAIL}`}>Email</a>
+        </span>
+      </nav>
 
-      {/* About Section */}
-      <section id="about" className="bg-zinc-50 px-6 py-20 dark:bg-zinc-900">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-8 text-center text-4xl font-bold text-zinc-900 dark:text-zinc-50">
-            About Me
-          </h2>
-          <div className="space-y-6 text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
-            <p>
-              I'm a Full Stack Developer with a passion for building web applications that make a difference.
-              I love working with modern technologies and constantly learning new tools to improve my craft.
+      <main>
+        <header className="hero">
+          <div className="portrait">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/portrait.png" alt={NAME} width={1150} height={1300} />
+          </div>
+          <div className="htext">
+            <h1>Hi, I&apos;m {NAME}</h1>
+            <p className="lead">
+              CTO at <a href={VITALITY_URL}>Vitality+</a>, a corporate
+              wellbeing platform. I lead the engineering team and the
+              technology behind it.
             </p>
-            <p>
-              When I'm not coding, I enjoy exploring new technologies, contributing to open-source projects,
-              and sharing knowledge with the developer community.
+            <p className="intro">
+              Vitality+ is used by teams at large European companies. Employees
+              get a mobile app that reads their health data; their company gets
+              aggregated, anonymised results.
             </p>
           </div>
-        </div>
-      </section>
+        </header>
 
-      {/* Skills Section */}
-      <section id="skills" className="px-6 py-20">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-12 text-center text-4xl font-bold text-zinc-900 dark:text-zinc-50">
-            Skills & Technologies
-          </h2>
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
-            {[
-              'React',
-              'Next.js',
-              'TypeScript',
-              'Node.js',
-              'Express',
-              'MongoDB',
-              'Tailwind CSS',
-              'Git',
-              'JavaScript',
-              'HTML/CSS',
-              'RESTful APIs',
-              'PostgreSQL'
-            ].map((skill) => (
-              <div
-                key={skill}
-                className="rounded-lg border border-zinc-200 bg-white p-4 text-center font-medium text-zinc-900 transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50"
-              >
-                {skill}
-              </div>
+        <section className="resp">
+          <h2>What I&apos;m responsible for</h2>
+          <ul>
+            {RESPONSIBILITIES.map((item, i) => (
+              <li key={item.title}>
+                <span className="ix">{String(i + 1).padStart(2, "0")}</span>
+                <strong>{item.title}</strong>
+                {item.text}
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ul>
+        </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="bg-zinc-50 px-6 py-20 dark:bg-zinc-900">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="mb-8 text-4xl font-bold text-zinc-900 dark:text-zinc-50">
-            Get in Touch
-          </h2>
-          <p className="mb-12 text-lg text-zinc-600 dark:text-zinc-400">
-            I'm always open to new opportunities and collaborations. Feel free to reach out!
-          </p>
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
-              href="mailto:your.email@example.com"
-              className="rounded-lg bg-blue-600 px-8 py-3 font-medium text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
-            >
-              Email Me
-            </a>
-            <a
-              href="https://github.com/yourusername"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-zinc-300 px-8 py-3 font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-800"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://linkedin.com/in/yourusername"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-zinc-300 px-8 py-3 font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-800"
-            >
-              LinkedIn
-            </a>
+        <section className="row">
+          <h2>Background</h2>
+          <div className="c">
+            <p>
+              Before Vitality+ I built full-stack products for client
+              companies, mentored developers at a bootcamp and taught
+              mathematics and programming. I studied mathematics at the
+              University of Antioquia, in Colombia. I live in Zurich.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer className="border-t border-zinc-200 px-6 py-8 dark:border-zinc-800">
-        <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">
-          © {new Date().getFullYear()} Sergio. All rights reserved.
-        </p>
+        <section className="row">
+          <h2>Contact</h2>
+          <div className="c contact">
+            <p>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <br />
+              <a href={LINKEDIN_URL}>LinkedIn</a> ·{" "}
+              <a href={GITHUB_URL}>GitHub</a>
+            </p>
+          </div>
+        </section>
+
+        <section className="row">
+          <h2>Short bio</h2>
+          <div className="c">
+            <p>
+              Sergio Arbelaez is the CTO of Vitality+, a corporate wellbeing
+              platform used by teams at large European companies. He leads the
+              engineering team and is responsible for the whole platform. He
+              trained as a mathematician and is based in Zurich, Switzerland.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Zurich, Switzerland</span>
+        <span>© 2026 {NAME}</span>
       </footer>
     </div>
   );
